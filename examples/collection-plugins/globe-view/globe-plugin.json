@@ -90,7 +90,7 @@
 		"views": false,
 		"sidebar": false
 	},
-	"custom": null,
+	"custom": {},
 	"home": false,
 	"show_cmdpal_items": true
 }

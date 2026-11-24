@@ -1,0 +1,13 @@
+{
+  "id": "thymer.examples.css",
+  "name": "CSS Plugin Demo",
+  "author": "Thymer",
+  "version": "1.0.0",
+  "type": "global",
+  "description": "Demonstrate how an app plugin can bundle and inject CSS.",
+  "homepage": "https://github.com/thymerapp/thymer-plugin-sdk",
+  "files": {
+    "config": "css-plugin.json",
+    "js": "css-plugin-dist.js"
+  }
+}

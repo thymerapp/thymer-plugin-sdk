@@ -136,6 +136,7 @@ export class Plugin extends CollectionPlugin {
                             border-radius: 6px;
                             cursor: pointer;
                             transition: all 0.2s ease;
+                            -webkit-user-select: none;
                             user-select: none;
                         }
                         .custom-list-item:hover {

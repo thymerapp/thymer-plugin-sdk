@@ -1,0 +1,13 @@
+{
+  "id": "thymer.examples.globe-view",
+  "name": "Trips",
+  "author": "Thymer",
+  "version": "1.0.0",
+  "type": "collection",
+  "description": "Show trip notes on an interactive globe.",
+  "homepage": "https://github.com/thymerapp/thymer-plugin-sdk",
+  "files": {
+    "config": "globe-plugin.json",
+    "js": "globe-plugin-dist.js"
+  }
+}

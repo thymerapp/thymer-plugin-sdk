@@ -400,6 +400,14 @@ class DataAPI {
     public getRecord(guid: string): PluginRecord | null;
     /**
      * @public
+     * Get a line item by its GUID in this workspace. Returns null if the line item is unavailable.
+     *
+     * @param {string} guid
+     * @returns {Promise<PluginLineItem|null>}
+     */
+    public getLineItem(guid: string): Promise<PluginLineItem | null>;
+    /**
+     * @public
      * Get all collections in this workspace
      *
      * @returns {Promise<PluginCollectionAPI[]>}
@@ -1448,6 +1456,10 @@ class PluginBackReference {
  *
  * Use `this.data.uploadBlob()` to create a new PluginBlob from a File,
  * or access blobs from file properties using `property.fileBlob()`.
+ *
+ * contentType and fileSize are client-supplied hints. Other clients can falsify
+ * or update them independently of the blob contents. The downloaded buffer's
+ * byteLength gives its actual size.
  */
 class PluginBlob {
 
@@ -1950,6 +1962,8 @@ class PluginEvent {
 
 /**
  * Fired when a blob (file/attachment) is created or updated.
+ * Reports metadata changes, which do not imply changed file contents.
+ * See PluginBlob for the meaning of its advertised metadata.
  *
  * Event name: 'blob.updated'
  */

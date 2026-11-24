@@ -108,7 +108,7 @@ A standalone `@` filter is a keyword that acts as a condition on its own — no 
 
 | Filter | Matches |
 |---|---|
-| `@document` (or `@page`, `@record`) | Pages / documents |
+| `@page` | Pages |
 | `@heading` | Headings |
 | `@text` | Text blocks |
 | `@quote` | Block quotes |
@@ -124,7 +124,7 @@ A standalone `@` filter is a keyword that acts as a condition on its own — no 
 | `@mention` | Items that mention anyone |
 | `@alice` | Items that mention user "alice" |
 
-User names are fuzzy-matched — `@John` will find a user named "John" or "john".
+Users are matched by handle, full name or email, ignoring case and accents: `@john`, `@John` and `@"John Smith"` find the same person. Quote names that contain spaces.
 
 ### Dates and times
 
@@ -206,11 +206,19 @@ A bare month name matches the whole month.
 ```text
 @"tomorrow 3pm"
 @"3pm wed"
+@"friday noon"
 ```
 
-**Time of day keywords:**
+**Times of day:**
 
-`noon`, `midnight`, `morning` (6am–12pm), `afternoon` (12–5pm), `evening` (5–10pm), `night` (10pm–4am)
+```text
+@3pm
+@morning
+@afternoon
+@evening
+```
+
+`@morning` is 6am–12pm, `@afternoon` 12–5pm and `@evening` 5–10pm.
 
 **ISO format:**
 
@@ -277,14 +285,14 @@ These filter on item metadata:
 | `@link` | text | `@link = "github"` |
 | `@collection` | text | `@collection = "Road Map"` |
 | `@guid` | text | `@guid = "16T73YHZDJMYSW32RZSCC5T4P9"` |
-| `@pguid` | text | Parent document GUID |
+| `@pguid` | text | Parent GUID: the page, or the line a nested line sits under |
 | `@rguid` | text | Record GUID |
 | `@backref` | GUID | `@backref = "SOMEGUID"` |
-| `@linkto` | GUID | `@linkto = currentpage` |
+| `@linkto` | page | `@linkto = "Launch Plan"` (a page title or GUID) |
 
 Alternative spellings are accepted: `@createdat`, `@modifiedat`, `@createdby`, `@modifiedby`.
 
-The `@linkto` key also supports `currentpage` and `currentcollection` as special values.
+In a collection's Related query, `$currentpage` and `$currentcollection` stand for the page being viewed and its collection: `@task @linkto=$currentpage`. Thymer fills them in before the query runs, so they only work there.
 
 ### Collection property filters
 
@@ -315,7 +323,7 @@ Quote names that contain spaces:
 | Field type | Allowed operators | Behavior |
 |---|---|---|
 | Choice | `=`, `!=` | Matches choice label (case-insensitive) |
-| User | `=`, `!=` | Matches user name/handle (fuzzy) |
+| User | `=`, `!=` | Matches handle, full name or email, ignoring case |
 | Record link | all | Uses record link matching |
 | Hashtag | `=`, `!=` | Exact match; `#prefix/` does prefix match |
 | Datetime | all | Compares as date ranges |

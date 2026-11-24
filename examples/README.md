@@ -11,12 +11,13 @@ The examples below include install manifests with their name, author, version, p
 3. Paste the URL, click **Load Plugin**, review the details, then choose **Install**. The plugin is installed for everyone in the workspace.
 4. Try the action listed below. A collection example creates a new collection; add your own sample records to it.
 
-Use the manifest's GitHub file URL or Raw URL for these examples. The SDK repository contains multiple plugins in subdirectories, so pasting just the SDK repository URL will not select an example.
+You can also paste the GitHub URL of an example's folder to load its `thymer-plugin.json`. Use the manifest file link for the Robot Cursor variant, which shares a folder with Pac-Man.
 
 | Example | Type | Manifest | Try it after installing |
 | --- | --- | --- | --- |
 | Broadcast Demo | Global | [Manifest](app-plugins/broadcast/thymer-plugin.json) | Click **Say Hello** in the status bar with another workspace user online to receive the message. |
 | Clock | Global | [Manifest](app-plugins/clock/thymer-plugin.json) | Watch the live clock in the status bar. |
+| CSS Imports | Global | [Manifest](app-plugins/css/thymer-plugin.json) | Open a page to see the example stylesheet applied. |
 | Move Completed Tasks | Global | [Manifest](app-plugins/move-completed-tasks/thymer-plugin.json) | Open a page with checked and unchecked tasks, then run **Move completed tasks down** from the Command Palette. |
 | Navigate to Journal | Global | [Manifest](app-plugins/navigate-to-journal/thymer-plugin.json) | In a workspace with a Journal, click the calendar status button. The demo adds a task to next week's journal and opens it. |
 | Protocol Action Demo | Global | [Manifest](app-plugins/protocol-action/thymer-plugin.json) | Click **Protocol demo** in the status bar and open the generated `thymer://` link in Thymer Desktop to see a toast. |
@@ -30,6 +31,7 @@ Use the manifest's GitHub file URL or Raw URL for these examples. The SDK reposi
 | Automatic Values | Collection | [Manifest](collection-plugins/auto-values/thymer-plugin.json) | Create an invoice to get **Pending** status, then set it to **Paid** to fill **Paid at**. |
 | Custom Property Rendering | Collection | [Manifest](collection-plugins/custom-prop-render/thymer-plugin.json) | Add projects with **Difficulty** values from 0–100 to see colored bars in the table. |
 | Filter Dropdown Choices | Collection | [Manifest](collection-plugins/filter-dropdown-choices/thymer-plugin.json) | In the new **Workboard** collection, create a record and choose its **Type**. Its **Status** dropdown shows the matching choices. |
+| Globe View | Collection | [Manifest](collection-plugins/globe-view/thymer-plugin.json) | Add records named after countries to **Trips**, then open the **Map** view. |
 | Kanban Card Button | Collection | [Manifest](collection-plugins/kanban-card-button/thymer-plugin.json) | Add a record with **In Progress** status, open the board, and click **Mark Completed** on its card. |
 | Kanban Dependencies | Collection | [Manifest](collection-plugins/kanban-dependencies/thymer-plugin.json) | Link cards using **Depends on** and open the board to see indicators for unfinished dependencies. |
 | Kanban WIP Limits | Collection | [Manifest](collection-plugins/kanban-wip/thymer-plugin.json) | Add more than three cards to a board column to highlight its exceeded limit. |
@@ -70,7 +72,7 @@ and [Designing your theme](themes/README.md#designing-your-theme).
 
 ## Build the source examples
 
-The sources below import JavaScript modules, CSS, or images and need bundling before installation. They intentionally have no install manifest pointing at those source files. Thymer does not run the SDK build during installation. The Pac-Man and robot cursor examples already have separate manifests pointing at their included bundles.
+The examples below include bundles referenced by their install manifests. To modify their source files, rebuild the bundle before installing your changes. These sources import JavaScript modules, CSS, or images, and Thymer installs the published bundle as-is.
 
 Use a fresh SDK checkout for experimenting. From its root, copy one example's entry file to `plugin.js` and its configuration to `plugin.json`. Copy any listed assets alongside them, keeping the imported filenames. For example, to build the CSS imports demo:
 
@@ -93,15 +95,11 @@ All filenames below are relative to the linked example directory.
 | [Pac-Man cursor source](app-plugins/robot-cursor/) | Global | `pacman-cursor-plugin.js` | `robot-cursor-plugin.json` | `pacman-8f2.png` |
 | [Globe view](collection-plugins/globe-view/) | Collection | `globe-plugin.js` | `globe-plugin.json` | `globe.js`, `earth_atmos_4096.avif`; also loads remote resources at runtime |
 
-Pac-Man includes a built `pacman-cursor-plugin-dist.js`, and the robot cursor includes `robot-cursor-plugin-dist.js`, so you can install either using its manifest above without building.
-
-To develop one of the ready-to-run examples using the SDK, copy the script and configuration named in its manifest to the SDK root as `plugin.js` and `plugin.json`. Keep an existing `export class Plugin` declaration; if it uses plain `class Plugin`, add `export` in that development copy so the SDK build exposes the class. For either cursor example, use the source and image listed above instead of the existing bundle.
-
 ### Distributing a built example
 
 Follow [Sharing a plugin for installation from a URL](../README.md#sharing-a-plugin-for-installation-from-a-url). Publish the generated `dist/plugin.js` and runtime `plugin.json`, and add a `thymer-plugin.json` referencing those files with the correct plugin type. Use your own plugin ID and author when distributing a modified example.
 
-For the Globe example, change `"custom": null` to `"custom": {}` in the configuration you publish; the URL installer expects an object for custom settings. Also check the bundle size against the installer's 5 MiB total limit for JavaScript, CSS, and configuration (CSS and configuration are each limited to 1 MiB). Use `npm run build` to omit development source maps. Large embedded assets may need to be hosted separately.
+Check the bundle size against the installer's 5 MiB total limit for JavaScript, CSS, and configuration (CSS and configuration are each limited to 1 MiB). Use `npm run build` to omit development source maps. Large embedded assets may need to be hosted separately.
 
 ## Workspace exporter
 

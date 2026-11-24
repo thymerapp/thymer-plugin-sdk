@@ -165,6 +165,7 @@ class Plugin extends AppPlugin {
 		pre.style.borderRadius = '6px';
 		pre.style.overflowX = 'auto';
 		pre.style.whiteSpace = 'pre-wrap';
+		pre.style.setProperty('-webkit-user-select', 'text');
 		pre.style.userSelect = 'text';
 		pre.style.background = 'var(--input-bg-color, rgba(127, 127, 127, 0.12))';
 		return pre;

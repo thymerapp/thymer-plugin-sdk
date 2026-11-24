@@ -188,7 +188,8 @@ The combined JavaScript, CSS, and configuration limit is **5 MiB**; CSS and conf
 Publish the files in a public GitHub repository or on an HTTPS host that allows browser cross-origin requests (CORS). Share one of these URLs:
 
 - A public GitHub repository URL, such as `https://github.com/author/plugin`. Thymer finds `thymer-plugin.json` at the repository root on its default branch.
-- The manifest file's GitHub URL, copied from your address bar. Use this for a manifest in a subdirectory, as in the SDK examples.
+- A GitHub folder URL containing `thymer-plugin.json`, such as `https://github.com/author/plugins/tree/main/my-plugin`.
+- The manifest file's GitHub URL, copied from your address bar. Use this if the manifest has a different filename.
 - A direct HTTPS URL to the manifest. GitHub **Raw** links work too.
 
 To install:
