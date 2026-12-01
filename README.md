@@ -200,7 +200,7 @@ To install:
 
 Installation creates a new global plugin or collection. It does not modify an existing collection.
 
-Existing repositories without a manifest can also be installed if their root contains `plugin.json` and ready-to-run `plugin.js`, with an optional `plugin.css`. To support updates, publish a `thymer-plugin.json` manifest.
+Existing repositories without a manifest can also be installed if their root contains `plugin.json` and ready-to-run `plugin.js`, with an optional `plugin.css`. To support updates, publish a `thymer-plugin.json` manifest. Copies that were installed before you added it move to the manifest the next time their admins check for updates.
 
 ### Publishing a new version
 
@@ -212,11 +212,15 @@ The `id` identifies your plugin; the manifest URL tells Thymer where to find upd
 
 ### Updating installed plugins
 
-Choose **Plugins → Check for updates** to check global and collection plugins installed using a manifest. When a newer release is available, choose **Update**, review the details, then confirm with **Update**. Updates apply to everyone in the workspace and are never installed automatically. Plugins installed without a manifest or created by manually pasting source are not included in update checks.
+Choose **Plugins → Check for updates** to check global and collection plugins installed from a link. When a newer release is available, choose **Update**, review the details, then confirm with **Update**. Updates apply to everyone in the workspace and are never installed automatically. A plugin installed without a manifest is offered as an update once its repository has one. Plugins created by manually pasting source are not included in update checks.
 
 Thymer warns before replacing locally edited JavaScript or CSS and preserves local configuration where possible. Collection records are not replaced by an update. Cancelling leaves the installed plugin unchanged.
 
 Only install plugins you trust: their code can access and change workspace data. Loading the details does not run the downloaded code; confirming **Install** or **Update** does.
+
+### Getting listed in the plugin directory
+
+To have your plugin listed in the Thymer plugin directory, email the link to your `thymer-plugin.json` manifest to [team@thymer.com](mailto:team@thymer.com).
 
 ## Tips
 
@@ -281,7 +285,7 @@ The Plugin SDK is currently in beta and actively being developed.
 
 We'd love to get your feedback and suggestions for improvements, please let us know what features you'd like to see or any problems you encounter. 
 
-Join the Thymer community to participate in discussions and get support.
+Join the Thymer community to participate in discussions and get support, or email us at [team@thymer.com](mailto:team@thymer.com) with any questions.
 
 ---
 
