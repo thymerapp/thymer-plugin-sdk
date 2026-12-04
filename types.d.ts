@@ -1345,6 +1345,8 @@ const PLUGIN_LINE_ITEM_SEGMENT_TYPE_REF: "ref";
  */
 const PLUGIN_LINE_ITEM_SEGMENT_TYPE_TEXT: "text";
 
+const PLUGIN_LINE_ITEM_TYPE_ARTIFACT: "artifact";
+
 const PLUGIN_LINE_ITEM_TYPE_ASCII_BANNER: "ascii-banner";
 
 const PLUGIN_LINE_ITEM_TYPE_BLOCK: "block";
@@ -1417,6 +1419,7 @@ const PLUGIN_TASK_STATUS_IMPORTANT: "important";
  * PLUGIN_LINE_ITEM_TYPE_ULIST|
  * PLUGIN_LINE_ITEM_TYPE_IMAGE|
  * PLUGIN_LINE_ITEM_TYPE_FILE|
+ * PLUGIN_LINE_ITEM_TYPE_ARTIFACT|
  * PLUGIN_LINE_ITEM_TYPE_REF|
  * PLUGIN_LINE_ITEM_TYPE_TABLE|
  * PLUGIN_LINE_ITEM_TYPE_TABLE_CELL|
@@ -2470,7 +2473,7 @@ class PluginLineItem {
      */
     public setMetaProperties(props: Record<string, any>): Promise<boolean>;
     /**
-     * For image and file line items, set the file which should be displayed on this line item.
+     * For image, file and artifact line items, set the file which should be displayed on this line item.
      * Uses the same meta keys as the editor (fileguid, filename, filesize; for images resized is cleared).
      *
      * @param {PluginBlob} blob
@@ -2494,10 +2497,20 @@ class PluginLineItem {
      */
     setBlob(blob: PluginBlob): Promise<boolean>;
     /**
-     * For image and file line items, get the file displayed on this line item.
+     * For image, file and artifact line items, get the file displayed on this line item.
      * @returns {Promise<PluginBlob?>}
      */
     getBlob(): Promise<PluginBlob | null>;
+    /**
+     * @public
+     * Replace this artifact's HTML in place. Omit the title to keep its current name.
+     * @param {{html: string, title?: string}} content
+     * @returns {Promise<boolean>} true if the artifact was updated
+     */
+    public updateArtifact(content: {
+        html: string;
+        title?: string;
+    }): Promise<boolean>;
     /**
      * @public
      * Set the heading size (1-6) for heading line items.
@@ -2669,7 +2682,7 @@ class PluginLineItemSegment {
 
 type PluginLineItemSegmentType = "text" | "bold" | "italic" | "code" | "link" | "icon" | "hashtag" | "mention" | "ref" | "linkobj" | "datetime";
 
-type PluginLineItemType = "app" | "gplugin" | "document" | "empty" | "error" | "text" | "task" | "heading" | "ascii-banner" | "quote" | "block" | "olist" | "ulist" | "image" | "file" | "ref" | "table" | "table-cell" | "table-row" | "transclusion" | "query" | "media";
+type PluginLineItemType = "app" | "gplugin" | "document" | "empty" | "error" | "text" | "task" | "heading" | "ascii-banner" | "quote" | "block" | "olist" | "ulist" | "image" | "file" | "artifact" | "ref" | "table" | "table-cell" | "table-row" | "transclusion" | "query" | "media";
 
 type PluginLinkStyle = "flames" | "outline" | "link-icons" | "link-buttons";
 
@@ -3150,7 +3163,7 @@ class PluginProperty {
     /**
      * @public
      * Get the first property value as a PropertyFileValue, or null if this property is not a file-type property
-     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, or PROP_TYPE_BANNER).
+     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, PROP_TYPE_BANNER, or PROP_TYPE_ARTIFACT).
      * For multi-value properties, only returns the first value.
      * Use files() to get all values.
      *
@@ -3226,7 +3239,7 @@ class PluginProperty {
      * @public
      * Get the PluginBlob for this file property, or null if no blob GUID is set (in the case of a default
      * banner value, for example).
-     * Only works for file-type properties (PROP_TYPE_FILE, PROP_TYPE_IMAGE, or PROP_TYPE_BANNER).
+     * Only works for file-type properties (PROP_TYPE_FILE, PROP_TYPE_IMAGE, PROP_TYPE_BANNER, or PROP_TYPE_ARTIFACT).
      *
      * @returns {Promise<PluginBlob?>}
      */
@@ -3234,7 +3247,7 @@ class PluginProperty {
     /**
      * @public
      * Set a file property value from a PluginBlob. Only works for file-type properties
-     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, or PROP_TYPE_BANNER).
+     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, PROP_TYPE_BANNER, or PROP_TYPE_ARTIFACT).
      *
      * @param {PluginBlob} blob
      * @returns {boolean} true if set successfully, false otherwise
@@ -3243,7 +3256,7 @@ class PluginProperty {
     /**
      * @public
      * Set a file property value directly from a PropertyFileValue. Only works for file-type properties
-     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, or PROP_TYPE_BANNER).
+     * (PROP_TYPE_FILE, PROP_TYPE_IMAGE, PROP_TYPE_BANNER, or PROP_TYPE_ARTIFACT).
      *
      * @param {PropertyFileValue} fileValue
      * @returns {boolean} true if set successfully, false otherwise
@@ -3429,6 +3442,24 @@ class PluginRecord {
      * @param {PropertyFileValue} fileValue
      */
     public setBanner(fileValue: PropertyFileValue): void;
+    /**
+     * @public
+     * Create an HTML artifact on this page.
+     * @param {PluginLineItem?} parentItem - null to use the page as parent
+     * @param {PluginLineItem?} afterItem - null to insert as the first child
+     * @param {{title: string, html: string}} content
+     * @returns {Promise<PluginLineItem?>} the new artifact line, or null on failure
+     * @example
+     * const line = await record.createArtifact(null, null, {
+     *     title: "Greeting",
+     *     html: "<h1>Hello, world!</h1>",
+     * });
+     * if (line) await line.updateArtifact({html: "<h1>Hello again!</h1>"});
+     */
+    public createArtifact(parentItem: PluginLineItem | null, afterItem: PluginLineItem | null, content: {
+        title: string;
+        html: string;
+    }): Promise<PluginLineItem | null>;
     /**
      * @public
      * Create a new line item in this record
@@ -4013,7 +4044,9 @@ type PluginWebSocketMessage = {
 
 type PluginWebSocketMessageCallback = (msg: PluginWebSocketMessage) => void;
 
-type PROP_TYPE = typeof PROP_TYPE_CHOICE | typeof PROP_TYPE_NUMBER | typeof PROP_TYPE_PLAINTEXT | typeof PROP_TYPE_FILE | typeof PROP_TYPE_IMAGE | typeof PROP_TYPE_URL | typeof PROP_TYPE_RECORD | typeof PROP_TYPE_USER | typeof PROP_TYPE_HASHTAG | typeof PROP_TYPE_DATETIME | typeof PROP_TYPE_BANNER | typeof PROP_TYPE_DYNAMIC;
+type PROP_TYPE = typeof PROP_TYPE_CHOICE | typeof PROP_TYPE_NUMBER | typeof PROP_TYPE_PLAINTEXT | typeof PROP_TYPE_FILE | typeof PROP_TYPE_ARTIFACT | typeof PROP_TYPE_IMAGE | typeof PROP_TYPE_URL | typeof PROP_TYPE_RECORD | typeof PROP_TYPE_USER | typeof PROP_TYPE_HASHTAG | typeof PROP_TYPE_DATETIME | typeof PROP_TYPE_BANNER | typeof PROP_TYPE_DYNAMIC;
+
+const PROP_TYPE_ARTIFACT: "artifact";
 
 const PROP_TYPE_BANNER: "banner";
 

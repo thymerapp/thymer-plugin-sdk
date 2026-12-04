@@ -115,6 +115,7 @@ A standalone `@` filter is a keyword that acts as a condition on its own — no 
 | `@list` | List items |
 | `@image` | Images |
 | `@file` | File attachments |
+| `@artifact` | HTML artifact blocks |
 
 ### Users and mentions
 
